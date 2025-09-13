@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+<h2>Contact Details</h2>
+	 
+	 <form th:action="@{/save}" th:object="${contacts}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Contact Name:</label>
+        <input type="text" th:field="*{name}" required /><br/><br/>
+
+        <label>Contact Email:</label>
+        <input type="text" th:field="*{email}" step="0.01" required /><br/><br/>
+
+        <label>Contact Number:</label>
+        <input type="number" th:field="*{phno}" required /><br/><br/>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p th:text="${msg}"></p>
+
+    <hr/>
+
+    <h2>List of Products</h2>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phno</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="contacts : ${getAllContacts}">
+                <td th:text="${contacts.id}"></td>
+                <td th:text="${contacts.name}"></td>
+                <td th:text="${contacts.email}"></td>
+                <td th:text="${contacts.phno}"></td>
+                <td>
+                    <a th:href="@{/edit/{id}(id=${contacts.id})}">Edit</a> |
+                    <a th:href="@{/delete/{id}(id=${contacts.id})}" 
+                       onclick="return confirm('Are you sure to delete this product?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
